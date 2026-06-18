@@ -1,0 +1,57 @@
+/* ===================================================
+   タイピングゲーム 全体スタイル設定（style.css）
+   =================================================== */
+
+/* 画面全体の基本設定 */
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif; /*sans-serifはその端末に入っているデフォルトのフォントを用いる、いわばフォントの最後の砦*/
+    background-color: #1a1c1e;
+    text-align: center;
+    padding: 50px;
+    color: #e3e2e6;
+}
+
+h1 {
+    color: #f1f0f4;
+    margin-bottom: 30px; /*タイピングゲームというタイトルの下に30pxの隙間を作る*/
+}
+
+/* 残り時間、スコア、正確率を表示する白いボックス */
+#timer-container, #score-container {
+    font-size: 1.2rem;
+    background: #2d3033;
+    padding: 10px 20px;
+    border-radius: 8px; /*ボックスの数を指定した大きさだけ削る*/
+    display: inline-block; /*文字の長さによってボックスの横幅を変更 */
+    margin: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3); /*ボックスの淵の影。横、立て、影のぼかし具合、影の色（0,0,0）と薄さ（0.05）*/
+}
+
+/* タイピング文字を表示する巨大な中央ボックス */
+#type-display {
+    font-size: 3rem; /*標準的なフォントの大きさである16pxを何倍にするかを指定*/
+    font-family: 'Courier New', Courier, monospace;
+    letter-spacing: 2px; /*文字間の隙間の大きさ*/
+    background: #2d3033;
+    padding: 30px;
+    border-radius: 12px;
+    margin: 40px auto;
+    max-width: 600px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+    min-height: 80px;
+    display: flex; /*ボックスの中の文字をど真ん中に配置する。以下の2つをセットで指定することが必須*/
+    justify-content: center; /*横方向においてど真ん中にする*/
+    align-items: center; /*縦方向においてど真ん中にする*/
+}
+
+/* 🎯【追加部分】すでに正しく打ち終わった文字（グレーにして目立たなくする） */
+.typed {
+    color: #ff4545;      /* 視認性の高いハッキリした赤 */
+    font-weight: bold;   /* 太字にする */
+}
+
+/* 🎯【追加部分】これから打つべき残りの文字（パッと目立つ黒にして、太字で強調する） */
+.untyped {
+    color: #ffffff;
+    font-weight: normal;
+}

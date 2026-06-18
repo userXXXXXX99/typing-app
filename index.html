@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>タイピング練習アプリ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+	<h1>タイピングゲーム</h1>
+
+    <div memo = "画面に配置するものは、上に書かれているものから順番に配置される。例えば、タイトル→残り時間→お題→スコア→グラフ。また、time-leftはタイマーが作動した際に30を上書きしている、spanはspanで囲んだ部分をピンポイントで書き換える機能を持つ" id="timer-container">
+        <p>残り時間: <span id="time-left">30</span>秒</p>
+    </div>
+
+    <div id="type-display"></div>
+
+    <div id="score-container">
+        <p>正解数: <span id="correct-count">0</span></p>
+        <p>ミス回数: <span id="miss-count">0</span></p>
+        <p>正確率: <span id="accuracy">0</span>%</p>
+    </div>
+
+    <div memo = "display、align-items、justify-contentは正確率（％）、グラフ、正解数（回）の縦、横を合わせるためにおいている" style="max-width: 650px; margin: 20px auto; display: flex;align-items: center; justify-content: center;">
+        <div memo="（）は全角にすると、縦表示と相性がいい" style="writing-mode: vertical-rl; text-orientation: upright; font-size: 14px; color: #aaa; margin-right: 5px; letter-spacing: 4px;">正確率（％）</div> 
+        
+        <div style="flex-grow: 1;">
+            <canvas memo = "グラフを表示するための場所を確保するだけで、グラフを表示する機能はない" id="scoreChart"></canvas>
+        </div>
+        
+        <div style="writing-mode: vertical-rl; text-orientation: upright; font-size: 14px; color: #aaa; margin-left: 5px; letter-spacing: 4px;">正解数（回）</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js">//Chart.jsのインポート</script>
+
+    <script src="questions.js"></script>
+
+    <script src="game-logic.js"></script>
+
+    <script src="main.js"></script>
+</body>
